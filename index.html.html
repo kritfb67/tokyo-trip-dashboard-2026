@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tokyo & Snow Family Trip 2026–2027 Dashboard (A4 Print Ready)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f5f5f7;
+      color: #1d1d1f;
+    }
+    .apple-card {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+    .tab-btn.active {
+      background-color: #1d1d1f;
+      color: #ffffff;
+    }
+    .day-pill.active {
+      background-color: #0071e3;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3);
+    }
+    .timeline-line::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 24px;
+      bottom: -16px;
+      width: 2px;
+      background-color: #e5e5ea;
+    }
+    .timeline-item:last-child .timeline-line::before {
+      display: none;
+    }
+
+    /* ================= A4 PRINT STYLES ================= */
+    #print-only-container {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 12mm;
+      }
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      /* Hide Screen UI */
+      header, main, .no-print {
+        display: none !important;
+      }
+      /* Show Print Layout */
+      #print-only-container {
+        display: block !important;
+        width: 100%;
+      }
+      .print-page-break {
+        page-break-before: always;
+        break-before: page;
+      }
+      .print-avoid-break {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased pb-16">
+
+  <!-- ================= SCREEN UI (INTERACTIVE DASHBOARD) ================= -->
+  <header class="bg-white/80 backdrop-blur-md sticky top-0 z-30 border-b border-gray-200/80 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-600">26 ธ.ค. 2026 – 1 ม.ค. 2027</span>
+          <span class="text-xs font-medium text-gray-500">7 วัน 5 คืน</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 mt-1">Tokyo & Snow Family Trip Dashboard</h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-3 text-xs sm:text-sm bg-gray-100 px-3.5 py-2 rounded-2xl">
+          <div>
+            <span class="text-gray-500 block text-[11px]">ที่พักหลัก (5 คืน)</span>
+            <span class="font-semibold text-gray-800">Keisei Richmond Hotel Kinshicho</span>
+          </div>
+          <div class="h-6 w-px bg-gray-300"></div>
+          <div>
+            <span class="text-gray-500 block text-[11px]">สมาชิก</span>
+            <span class="font-semibold text-gray-800">ผู้ใหญ่ 2 + เด็ก 1 (7 ปี)</span>
+          </div>
+        </div>
+
+        <!-- Print A4 Button -->
+        <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-sm transition flex items-center gap-2 cursor-pointer">
+          <span>🖨️</span>
+          <span>พิมพ์แผนขนาด A4</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 mt-6 space-y-6 no-print">
+
+    <!-- KPI Summary Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="apple-card p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-gray-500">งบประมาณหน้างานทั้งหมด</span>
+          <span class="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-sm">💰</span>
+        </div>
+        <div class="mt-3">
+          <div class="text-2xl font-bold text-gray-900" id="kpi-total-thb">~42,444 ฿</div>
+          <div class="text-xs text-gray-500 mt-0.5" id="kpi-total-jpy">184,535 เยน (100¥ ≈ 23฿)</div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+          <label class="flex items-center gap-1.5 cursor-pointer text-gray-600 select-none">
+            <input type="checkbox" id="toggle-dpa" checked class="rounded text-blue-600 focus:ring-0">
+            <span>รวมบัตรด่วน Disney DPA</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="apple-card p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-gray-500">1. ค่าเดินทางในญี่ปุ่น</span>
+          <span class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm">🚄</span>
+        </div>
+        <div class="mt-3">
+          <div class="text-2xl font-bold text-gray-900">~10,784 ฿</div>
+          <div class="text-xs text-gray-500 mt-0.5">46,885 เยน (25.4%)</div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-gray-100 text-[11px] text-gray-500 truncate">
+          JR Wide Pass 3 วัน + Keisei Bus + IC Card
+        </div>
+      </div>
+
+      <div class="apple-card p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-gray-500">2. ค่าเข้าสถานที่ & กิจกรรม</span>
+          <span class="w-8 h-8 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center text-sm">🎟️</span>
+        </div>
+        <div class="mt-3">
+          <div class="text-2xl font-bold text-gray-900" id="kpi-ticket-thb">~16,641 ฿</div>
+          <div class="text-xs text-gray-500 mt-0.5" id="kpi-ticket-jpy">72,350 เยน (39.2%)</div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-gray-100 text-[11px] text-gray-500 truncate">
+          DisneySea, GALA, Skytree, Shibuya Sky, LEGO
+        </div>
+      </div>
+
+      <div class="apple-card p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-gray-500">3. ค่าอาหาร & เครื่องดื่ม (7 วัน)</span>
+          <span class="w-8 h-8 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center text-sm">🍜</span>
+        </div>
+        <div class="mt-3">
+          <div class="text-2xl font-bold text-gray-900">~15,019 ฿</div>
+          <div class="text-xs text-gray-500 mt-0.5">65,300 เยน (35.4%)</div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-gray-100 text-[11px] text-gray-500 truncate">
+          เฉลี่ย ~9,000–14,000 เยน/วัน (สำหรับ 3 คน)
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Section Navigation Tabs -->
+    <div class="flex flex-wrap items-center gap-2 bg-white p-1.5 rounded-2xl border border-gray-200/70 w-fit">
+      <button onclick="switchMainTab('itinerary')" id="tab-itinerary" class="tab-btn active px-4 py-2 rounded-xl text-sm font-medium transition">
+        🗺️ แผนเดินทางรายวัน (Step-by-Step)
+      </button>
+      <button onclick="switchMainTab('attractions')" id="tab-attractions" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-gray-900 transition">
+        🎢 สถานที่ & ค่าเข้าชม
+      </button>
+      <button onclick="switchMainTab('food')" id="tab-food" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-gray-900 transition">
+        🍱 ร้านอาหาร & แหล่งช้อปปิ้ง
+      </button>
+      <button onclick="switchMainTab('budget')" id="tab-budget" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-gray-900 transition">
+        📊 ตารางสรุปงบประมาณทั้งหมด
+      </button>
+    </div>
+
+    <!-- TAB 1: DAILY STEP-BY-STEP ITINERARY -->
+    <div id="view-itinerary" class="space-y-5">
+      <div class="flex overflow-x-auto gap-2 pb-1 no-scrollbar" id="day-pills-container"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 apple-card p-6" id="day-timeline-card"></div>
+        <div class="space-y-5" id="day-side-card"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: ATTRACTIONS & TICKETS -->
+    <div id="view-attractions" class="hidden space-y-5">
+      <div class="apple-card p-6 overflow-x-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-gray-900">รายละเอียดสถานที่ท่องเที่ยว & ค่าใช้จ่ายเข้าสถานที่</h2>
+            <p class="text-xs text-gray-500">คำนวณสำหรับผู้ใหญ่ 2 คน + ลูกสาว 1 คน (อายุ 7 ปี ส่วนสูง ~122–125 ซม.)</p>
+          </div>
+          <span class="text-xs bg-indigo-50 text-indigo-700 font-medium px-3 py-1.5 rounded-full">
+            💡 DisneySea น้องเล่นได้ทุกเครื่องเล่น ยกเว้น Raging Spirits (137 ซม.)
+          </span>
+        </div>
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-gray-200 text-gray-500 text-xs uppercase">
+              <th class="py-3 px-3">วัน</th>
+              <th class="py-3 px-3">สถานที่ท่องเที่ยว</th>
+              <th class="py-3 px-3">ไฮไลท์ & กิจกรรม</th>
+              <th class="py-3 px-3">อัตราค่าเข้า (เยน)</th>
+              <th class="py-3 px-3 text-right">รวม (บาท)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100" id="attractions-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: FOOD & SHOPPING -->
+    <div id="view-food" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="apple-card p-6">
+          <h2 class="text-lg font-bold text-gray-900 mb-1">🍽️ แนะนำร้านอาหารแต่ละมื้อ</h2>
+          <p class="text-xs text-gray-500 mb-4">คัดเลือกร้านที่เดินทางสะดวกตามเส้นทางและเหมาะสำหรับครอบครัว</p>
+          <div class="space-y-4" id="food-guide-container"></div>
+        </div>
+        <div class="apple-card p-6">
+          <h2 class="text-lg font-bold text-gray-900 mb-1">🛍️ แหล่ง Shopping ไฮไลท์ประจำทริป</h2>
+          <p class="text-xs text-gray-500 mb-4">พิกัดช้อปปิ้งของเล่นเด็ก คาแรคเตอร์ และของฝาก Tax-Free</p>
+          <div class="space-y-4" id="shopping-guide-container"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: FULL BUDGET TABLE -->
+    <div id="view-budget" class="hidden space-y-6">
+      <div class="apple-card p-6 overflow-x-auto">
+        <div class="mb-4">
+          <h2 class="text-lg font-bold text-gray-900">📊 ตารางสรุปงบประมาณรายวัน (ค่าเดินทาง + ค่าเข้า + ค่าอาหาร)</h2>
+          <p class="text-xs text-gray-500">รวมค่าใช้จ่ายหน้างานทั้งหมดสำหรับผู้ใหญ่ 2 คน + เด็ก 1 คน (ไม่รวมค่าตั๋วเครื่องบิน โรงแรม และช้อปปิ้งส่วนตัว)</p>
+        </div>
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-gray-200 text-gray-500 text-xs uppercase">
+              <th class="py-3 px-3">วันที่</th>
+              <th class="py-3 px-3">ค่าเดินทาง</th>
+              <th class="py-3 px-3">ค่าเข้าสถานที่ & กิจกรรม</th>
+              <th class="py-3 px-3">ค่าอาหาร (3 คน)</th>
+              <th class="py-3 px-3 text-right">รวม (JPY)</th>
+              <th class="py-3 px-3 text-right">รวม (THB)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100" id="budget-table-body"></tbody>
+          <tfoot class="bg-gray-50 font-bold text-gray-900 border-t-2 border-gray-200">
+            <tr>
+              <td colspan="4" class="py-3.5 px-3 text-right">รวมงบประมาณหน้างานทั้งหมดตลอด 7 วัน</td>
+              <td class="py-3.5 px-3 text-right text-blue-600" id="table-grand-jpy">184,535 เยน</td>
+              <td class="py-3.5 px-3 text-right text-blue-600" id="table-grand-thb">~42,444 บาท</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="apple-card p-5 bg-gradient-to-br from-blue-50 to-white border-blue-100">
+          <h3 class="font-bold text-blue-900 text-sm mb-1.5">💳 สัดส่วนการจ่ายผ่านบัตร (Travel Card / Credit Card)</h3>
+          <p class="text-xs text-blue-800 leading-relaxed">
+            ค่าบัตร JR TOKYO Wide Pass (37,500¥) และบัตรเข้าสถานที่ล่วงหน้า (DisneySea, Shibuya Sky, Skytree, LEGOLAND) สามารถตัดผ่านบัตรออนไลน์จากไทยได้ทั้งหมด ช่วยลดการพกเงินสดจำนวนมาก
+          </p>
+        </div>
+        <div class="apple-card p-5 bg-gradient-to-br from-emerald-50 to-white border-emerald-100">
+          <h3 class="font-bold text-emerald-900 text-sm mb-1.5">💴 เงินสดเยนที่แนะนำให้แลกติดตัว</h3>
+          <p class="text-xs text-emerald-800 leading-relaxed">
+            แนะนำแลกเงินสดติดตัวไว้ประมาณ <strong>90,000 – 100,000 เยน</strong> สำหรับเติมเงินลงบัตร Welcome Suica / Child Suica ค่าอาหารตามร้านท้องถิ่น ตลาด Ameyoko และค่าเช่าอุปกรณ์ที่ GALA Yuzawa
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ================= A4 PRINT LAYOUT (HIDDEN ON SCREEN, FORMATTED FOR A4) ================= -->
+  <div id="print-only-container"></div>
+
+  <script>
+    const RATE = 0.23; // 100 JPY = 23 THB
+
+    const tripDays = [
+      {
+        dayNum: 1,
+        date: "เสาร์ 26 ธ.ค. 2026",
+        shortDate: "26 ธ.ค.",
+        title: "ออกเดินทางจากกรุงเทพฯ ➔ โตเกียว",
+        badge: "Flight Day",
+        badgeColor: "bg-gray-100 text-gray-700",
+        passInfo: "ใช้ตั๋วเครื่องบิน VietJet Air",
+        transportCostJpy: 0,
+        ticketCostJpy: 0,
+        foodCostJpy: 3000,
+        transportSummary: "รวมในแพ็กเกจตั๋วเครื่องบินแล้ว",
+        ticketSummary: "—",
+        foodSummary: "มื้อที่สนามบินสุวรรณภูมิ / ฮานอย (~3,000¥)",
+        steps: [
+          { time: "12:00 น.", title: "เช็คอินสนามบินสุวรรณภูมิ (BKK)", desc: "เคาน์เตอร์ VietJet Air โหลดสัมภาระและผ่านพิธีการตรวจคนเข้าเมือง" },
+          { time: "15:05 น.", title: "ออกเดินทาง BKK ➔ HAN (VJ902)", desc: "บินมุ่งหน้าสู่สนามบินนานาชาติโหน่ยบ่าย กรุงฮานอย ประเทศเวียดนาม (ถึง 17:00 น.)" },
+          { time: "00:55 น.", title: "ต่อเครื่อง HAN ➔ NRT (VJ932)", desc: "ออกเดินทางข้ามคืนมุ่งหน้าสู่สนามบินนาริตะ โตเกียว (เข้าสู่วันที่ 27 ธ.ค.)" }
+        ],
+        meals: [
+          { meal: "เย็น / ดึก", place: "สนามบิน BKK / สนามบินฮานอย", menu: "อาหารรองท้องก่อนขึ้นเครื่องข้ามคืน" }
+        ],
+        shopping: ["Duty Free สนามบินสุวรรณภูมิ (หากต้องการซื้อของฝากหรืออุปกรณ์กันหนาวเพิ่มเติม)"]
+      },
+      {
+        dayNum: 2,
+        date: "อาทิตย์ 27 ธ.ค. 2026",
+        shortDate: "27 ธ.ค.",
+        title: "ถึงนาริตะ ➔ Kinshicho ➔ Asakusa & Skytree",
+        badge: "JR Pass Day 1",
+        badgeColor: "bg-emerald-100 text-emerald-700",
+        passInfo: "เปิดใช้งาน JR TOKYO Wide Pass วันที่ 1 + ทำ Child IC Card",
+        transportCostJpy: 38875,
+        ticketCostJpy: 5600,
+        foodCostJpy: 11000,
+        transportSummary: "JR Wide Pass 3 ใบ (37,500¥) + บัส/ใต้ดิน (1,375¥)",
+        ticketSummary: "Tokyo Skytree 3 คน (5,600¥) | วัดเซ็นโซจิ ฟรี",
+        foodSummary: "Katsukura, ขนมอาซากุสะ, Solamachi (~11,000¥)",
+        steps: [
+          { time: "08:00 น.", title: "ถึงสนามบินนาริตะ (NRT Terminal 2)", desc: "ผ่าน ตม. รับกระเป๋า ลงชั้น B1 ที่ตู้ตั๋วอัตโนมัติ JR / เคาน์เตอร์ JR EAST สแกน Passport + QR ออกบัตร JR TOKYO Wide Pass (3 ใบ) และทำบัตร Child IC Card ให้ลูกสาว" },
+          { time: "09:40 น.", title: "นั่งรถไฟ NRT ➔ สถานี Kinshicho", desc: "สอดบัตร JR Pass ขึ้น JR Sobu Line (Rapid) ยิงยาวไม่เปลี่ยนสาย (~80 นาที) ลงสถานี Kinshicho (JO22) ออกทางออก South Exit เดิน 5 นาที ฝากกระเป๋าที่โรงแรม Keisei Richmond" },
+          { time: "13:00 น.", title: "เดินทางไปวัดเซ็นโซจิ (Asakusa)", desc: "หน้าสถานี Kinshicho แตะ IC Card ขึ้นรถบัส Toei Bus (สาย 都02) หรือนั่ง Tokyo Metro Hanzomon Line ลง Oshiage ต่อ Toei Asakusa Line ลงสถานี Asakusa (A-18)" },
+          { time: "15:45 น.", title: "เดินทางไป Tokyo Skytree", desc: "แตะ IC Card ขึ้น Tobu Skytree Line จากสถานี Asakusa (1 สถานี / 3 นาที) ลงสถานี Tokyo Skytree ชมวิวบนชั้น Tembo Deck" },
+          { time: "19:15 น.", title: "เดินทางกลับที่พัก Kinshicho", desc: "เดินไปสถานี Oshiage (Z-14) แตะ IC Card ขึ้น Tokyo Metro Hanzomon Line (1 สถานี / 3 นาที) ลงสถานี Kinshicho (Z-13) เดินกลับโรงแรม" }
+        ],
+        meals: [
+          { meal: "กลางวัน", place: "Katsukura (ห้าง Termina ชั้น 5 Kinshicho)", menu: "ทงคัตสึหมูทอดกรอบนุ่ม เติมข้าวและกะหล่ำปลีไม่อั้น" },
+          { meal: "ของว่าง", place: "ถนนนากามิเสะ Asakusa", menu: "ซาลาเปาทอด Kokonoe & ไอศกรีมชาเขียว Suzukien" },
+          { meal: "เย็น", place: "Tokyo Solamachi (ชั้น 6)", menu: "ราเมน Rokurinsha หรือซูชิสายพาน Toriton" }
+        ],
+        shopping: ["Tokyo Solamachi: Pokémon Center Skytree Town, Studio Ghibli, Sanrio และร้านขนมของฝาก"]
+      },
+      {
+        dayNum: 3,
+        date: "จันทร์ 28 ธ.ค. 2026",
+        shortDate: "28 ธ.ค.",
+        title: "Day Trip เล่นหิมะ GALA Yuzawa (ชินคันเซ็น)",
+        badge: "JR Pass Day 2",
+        badgeColor: "bg-sky-100 text-sky-700",
+        passInfo: "ใช้ JR TOKYO Wide Pass วันที่ 2 (นั่งชินคันเซ็นฟรี 100%)",
+        transportCostJpy: 0,
+        ticketCostJpy: 14750,
+        foodCostJpy: 10500,
+        transportSummary: "0 เยน (ครอบคลุมใน JR Wide Pass ทั้งหมด)",
+        ticketSummary: "กระเช้า+เล่นหิมะ (8,750¥) + เช่า Sled/บูท (6,000¥)",
+        foodSummary: "ข้าวปั้นมื้อเช้า, ศูนย์อาหาร Palpal, Tokyo Ramen St. (~10,500¥)",
+        steps: [
+          { time: "06:15 น.", title: "Kinshicho ➔ Tokyo Station", desc: "ออกจากโรงแรม 06:00 น. สอดบัตร JR Pass เข้าสถานี Kinshicho (JO22) ขึ้น JR Sobu Line (Rapid) 2 สถานี (8 นาที) ลงชานชาลาใต้ดินสถานี Tokyo (JO19)" },
+          { time: "07:00 น.", title: "ขึ้นชินคันเซ็น ➔ GALA Yuzawa", desc: "เดินตามป้าย Shinkansen Transfer ขึ้นชั้นบน สอด JR Pass ขึ้น Joetsu Shinkansen (Tanigawa / Toki) นั่งตามที่นั่งที่จองไว้ (75–80 นาที) ถึงสถานี GALA Yuzawa เวลา 08:20 น." },
+          { time: "09:00 น.", title: "กิจกรรมลานสกี & Snow Land", desc: "ยื่น JR Pass รับส่วนลดที่เคาน์เตอร์ ซื้อตั๋วกระเช้า Gondola + เช่ารองเท้าบูทและถาดสไลด์ (Sled) นั่งกระเช้าขึ้นยอดเขาสนุกกับหิมะเต็มที่" },
+          { time: "16:30 น.", title: "ขากลับ GALA Yuzawa ➔ Tokyo", desc: "สอดบัตร JR Pass ขึ้น Joetsu Shinkansen รอบเย็น กลับถึงสถานี Tokyo เวลา ~17:50 น." },
+          { time: "19:00 น.", title: "Tokyo Station ➔ กลับโรงแรม", desc: "ทานมื้อค่ำในสถานีโตเกียว แล้วลงชานชาลาใต้ดินสอด JR Pass ขึ้น JR Sobu Line กลับสถานี Kinshicho" }
+        ],
+        meals: [
+          { meal: "เช้า", place: "บนรถไฟชินคันเซ็น (ซื้อจาก 7-Eleven หน้าโรงแรม)", menu: "ข้าวปั้นโอนิกิริ แซนด์วิช และนมอุ่นๆ" },
+          { meal: "กลางวัน", place: "ศูนย์อาหาร Palpal (อาคาร Cheers บนยอดเขา GALA)", menu: "ข้าวแกงกะหรี่หมูทอด ราเมนซุปร้อน ข้าวหน้าหมูย่างนีงาตะ" },
+          { meal: "เย็น", place: "Tokyo Ramen Street (ชั้นใต้ดินสถานีโตเกียว)", menu: "รวมร้านราเมนชื่อดังกว่า 8 ร้าน" }
+        ],
+        shopping: ["ร้านขายของฝากประจำจังหวัดนีงาตะ (ข้าวสาร ขนมโมจิ สาเก) ภายในสถานี GALA Yuzawa"]
+      },
+      {
+        dayNum: 4,
+        date: "อังคาร 29 ธ.ค. 2026",
+        shortDate: "29 ธ.ค.",
+        title: "Shibuya Sky, Harajuku & ศาลเจ้าเมจิ",
+        badge: "JR Pass Day 3",
+        badgeColor: "bg-purple-100 text-purple-700",
+        passInfo: "ใช้ JR TOKYO Wide Pass วันสุดท้าย (สลับมาวันนี้เพื่อเลี่ยงห้างปิดปีใหม่)",
+        transportCostJpy: 0,
+        ticketCostJpy: 6200,
+        foodCostJpy: 11800,
+        transportSummary: "0 เยน (ใช้ JR Wide Pass นั่งรถไฟ JR ฟรีทั้งวัน)",
+        ticketSummary: "Shibuya Sky 3 คน (6,200¥) | ศาลเจ้าเมจิ ฟรี",
+        foodSummary: "Uobei ซูชิ, เครป Harajuku, มื้อเย็น Kinshicho (~11,800¥)",
+        steps: [
+          { time: "09:45 น.", title: "Kinshicho ➔ Shibuya", desc: "สอดบัตร JR Pass เข้าสถานี Kinshicho ขึ้น JR Sobu Line ไปลง Shinjuku แล้วเปลี่ยนเป็น JR Yamanote Line ลงสถานี Shibuya (JY20) (หรือแตะ IC Card ขึ้น Metro Hanzomon Line ต่อเดียว 25 นาที)" },
+          { time: "10:30 น.", title: "ห้าแยกชิบุย่า & Shibuya Sky", desc: "ถ่ายรูปห้าแยก Shibuya Crossing รูปปั้นฮาจิโกะ และขึ้นชมวิวพาโนรามาบนดาดฟ้า Shibuya Sky" },
+          { time: "13:00 น.", title: "Shibuya ➔ Harajuku", desc: "สอดบัตร JR Pass ขึ้น JR Yamanote Line (1 สถานี / 3 นาที) ลงสถานี Harajuku (JY19) เดินเที่ยวถนน Takeshita Street" },
+          { time: "15:30 น.", title: "ไหว้ขอพรศาลเจ้าเมจิ (Meiji Jingu)", desc: "เดินลอดเสาโทริอิไม้ยักษ์ สัมผัสบรรยากาศป่าใจกลางกรุงโตเกียว" },
+          { time: "17:30 น.", title: "Harajuku ➔ กลับโรงแรม Kinshicho", desc: "สอดบัตร JR Pass ขึ้น JR Yamanote Line ลง Shinjuku / Akihabara เปลี่ยนเป็น JR Sobu Line กลับสถานี Kinshicho" }
+        ],
+        meals: [
+          { meal: "กลางวัน", place: "Uobei Shibuya Dogenzaka", menu: "ซูชิสายพานความเร็วสูง รถไฟชินคันเซ็นจำลองวิ่งเสิร์ฟถึงโต๊ะ" },
+          { meal: "ของว่าง", place: "ถนน Takeshita (Harajuku)", menu: "เครปญี่ปุ่น Marion Crepes / Santa Monica Crepes" },
+          { meal: "เย็น", place: "รอบสถานี Kinshicho", menu: "Gyukatsu Motomura หรือปิ้งย่างยากินิกุ" }
+        ],
+        shopping: ["Shibuya PARCO ชั้น 6 (Nintendo TOKYO, Pokémon Center)", "MEGA Don Quijote Shibuya (7 ชั้น Tax-Free)", "Kiddy Land Harajuku"]
+      },
+      {
+        dayNum: 5,
+        date: "พุธ 30 ธ.ค. 2026",
+        shortDate: "30 ธ.ค.",
+        title: "Tokyo DisneySea Full Day (สายลุย & Fantasy Springs)",
+        badge: "IC Card",
+        badgeColor: "bg-pink-100 text-pink-700",
+        passInfo: "นั่งรถบัสตรง Keisei Bus หน้าโรงแรม ไม่ต้องเปลี่ยนสายรถไฟ",
+        transportCostJpy: 3760,
+        ticketCostJpy: 37400,
+        foodCostJpy: 14000,
+        transportSummary: "Keisei Bus ไป-กลับ 3 คน (3,760¥)",
+        ticketSummary: "บัตรเข้า 3 คน (25,400¥) + เผื่อบัตรด่วน DPA (12,000¥)",
+        foodSummary: "ปราสาท Arendelle, ป๊อปคอร์น, Zambini (~14,000¥)",
+        steps: [
+          { time: "07:15 น.", title: "ขึ้นรถบัสตรง Kinshicho ➔ DisneySea", desc: "เดินไปป้ายรถบัสหน้าสถานี Kinshicho (South Exit) แตะ IC Card ขึ้น Keisei Bus (Direct Bus) นั่งยาวต่อเดียว (~40–45 นาที) ลงหน้าประตู Tokyo DisneySea" },
+          { time: "08:30 น.", title: "เข้าปาร์ค & กดจองโซน Fantasy Springs", desc: "สแกนตั๋วผ่านแอป Tokyo Disney Resort รีบกดจอง Standby Pass / ซื้อ DPA โซนใหม่ Fantasy Springs (Frozen / Peter Pan)" },
+          { time: "10:00 น.", title: "ตะลุยเครื่องเล่นสายท้าทาย", desc: "เก็บครบทุกตัวท็อป: Journey to the Center of the Earth, Tower of Terror, Indiana Jones (น้องสูง 122-125 ซม. เล่นได้หมด ยกเว้น Raging Spirits)" },
+          { time: "19:15 น.", title: "ชมการแสดงแสงสีเสียงยามค่ำคืน", desc: "ชมโชว์เหนือน้ำสุดอลังการ Believe! Sea of Dreams บริเวณอ่าว Mediterranean Harbor" },
+          { time: "20:45 น.", title: "นั่งรถบัสกลับ DisneySea ➔ Kinshicho", desc: "เดินมารอที่ป้าย Keisei Bus หน้าประตูทางเข้า แตะ IC Card ขึ้นรถบัสยิงตรงกลับถึงหน้าสถานี Kinshicho" }
+        ],
+        meals: [
+          { meal: "กลางวัน", place: "Royal Banquet of Arendelle / Vulcania", menu: "เซ็ตอาหารในปราสาท Frozen หรืออาหารจีนในถ้ำภูเขาไฟ" },
+          { meal: "ของว่าง", place: "ซุ้มอาหารในปาร์ค", menu: "ป๊อปคอร์นถังลิมิเต็ด ไอศกรีมมิกกี้เมาส์ ขาไก่งวงรมควัน" },
+          { meal: "เย็น", place: "Zambini Brothers' Ristorante", menu: "พาสต้าและพิซซ่าสไตล์อิตาเลียน วิวท่าเรือ" }
+        ],
+        shopping: ["ร้านค้าใน Tokyo DisneySea (หมวกคาแรคเตอร์, ตุ๊กตา Duffy & Friends, ขนมของฝากกล่องเหล็ก)"]
+      },
+      {
+        dayNum: 6,
+        date: "พฤหัสบดี 31 ธ.ค. 2026",
+        shortDate: "31 ธ.ค.",
+        title: "ตลาด Ameyoko, Odaiba & คืนส่งท้ายปีเก่า",
+        badge: "New Year's Eve",
+        badgeColor: "bg-amber-100 text-amber-800",
+        passInfo: "แตะบัตร IC Card เดินทางตลอดวัน",
+        transportCostJpy: 2925,
+        ticketCostJpy: 8400,
+        foodCostJpy: 9000,
+        transportSummary: "JR Line + รถไฟ Yurikamome ไป-กลับ 3 คน (2,925¥)",
+        ticketSummary: "LEGOLAND Discovery Center 3 คน (8,400¥) | Gundam ฟรี",
+        foodSummary: "สตรีทฟู้ดตลาด Ameyoko & โซบะข้ามปี (~9,000¥)",
+        steps: [
+          { time: "09:45 น.", title: "Kinshicho ➔ ตลาด Ameyoko (Ueno)", desc: "แตะ IC Card เข้าสถานี Kinshicho ขึ้น JR Sobu Line ลง Akihabara เปลี่ยนเป็น JR Yamanote Line ลงสถานี Ueno (JY05) (~12 นาที)" },
+          { time: "10:15 น.", title: "เดินเล่นตลาด Ameyoko ส่งท้ายปี", desc: "สัมผัสบรรยากาศชาวโตเกียวออกมาจับจ่ายอาหารทะเลและของกินเตรียมฉลองปีใหม่" },
+          { time: "13:00 น.", title: "Ueno ➔ Odaiba (รถไฟไร้คนขับ)", desc: "ขึ้น JR Yamanote Line จาก Ueno ลงสถานี Shimbashi (JY29) เปลี่ยนสายขึ้นรถไฟวิวสวย Yurikamome Line ข้ามสะพานสายรุ้ง ลงสถานี Daiba (U07)" },
+          { time: "13:45 น.", title: "Unicorn Gundam & LEGOLAND", desc: "ถ่ายรูปหุ่นยนต์ Unicorn Gundam ยักษ์ (DiverCity) และพาลูกสาวเล่น LEGOLAND Discovery Center (ห้าง Decks)" },
+          { time: "18:30 น.", title: "Odaiba ➔ กลับโรงแรม Kinshicho", desc: "นั่ง Yurikamome Line กลับสถานี Shimbashi ต่อ JR Sobu Line กลับสถานี Kinshicho ทานโซบะข้ามปีและฟังเสียงระฆังปีใหม่" }
+        ],
+        meals: [
+          { meal: "เช้า-กลางวัน", place: "ตลาด Ameyoko (Ueno)", menu: "ข้าวหน้าปลาดิบ Minatoya ทาโกะยากิยักษ์ สตรอว์เบอร์รีเสียบไม้" },
+          { meal: "เย็น", place: "Odaiba / ย่าน Kinshicho", menu: "Toshikoshi Soba (โซบะข้ามปีตามธรรมเนียมญี่ปุ่น)" }
+        ],
+        shopping: ["ตึกม่วง Takeya (Ueno) แหล่งช้อปขนม วิตามิน ของฝาก Tax-Free", "The Gundam Base Tokyo (DiverCity Odaiba)"]
+      },
+      {
+        dayNum: 7,
+        date: "ศุกร์ 1 ม.ค. 2027",
+        shortDate: "1 ม.ค.",
+        title: "ขอพรปีใหม่ Hatsumode ➔ สนามบินฮาเนดะ ➔ กลับไทย",
+        badge: "Return Flight",
+        badgeColor: "bg-indigo-100 text-indigo-700",
+        passInfo: "แตะบัตร IC Card เดินทางไปสนามบินฮาเนดะ (HND T3)",
+        transportCostJpy: 1325,
+        ticketCostJpy: 0,
+        foodCostJpy: 6000,
+        transportSummary: "JR Sobu + Keikyu Line ไปฮาเนดะ 3 คน (1,325¥)",
+        ticketSummary: "เข้าฟรี (Hatsumode สวน Kinshi Park)",
+        foodSummary: "มื้อเช้าสะดวกซื้อ & มื้อกลางวันสนามบิน HND (~6,000¥)",
+        steps: [
+          { time: "08:30 น.", title: "เช็คเอาท์ & ขอพรปีใหม่ (Hatsumode)", desc: "ฝากกระเป๋าเดินทางไว้ที่เคาน์เตอร์โรงแรม เดินรับลมหนาวขอพรวันแรกของปีที่สวน Kinshi Park และวัดใกล้เคียง" },
+          { time: "11:00 น.", title: "Kinshicho ➔ สนามบินฮาเนดะ (HND T3)", desc: "รับกระเป๋า แตะ IC Card เข้าสถานี Kinshicho ขึ้น JR Sobu Line ลงสถานี Shinagawa (18 นาที) เปลี่ยนเป็น Keikyu Airport Line ลงสถานี Haneda Airport Terminal 3 (20 นาที)" },
+          { time: "11:45 น.", title: "เช็คอินสนามบินฮาเนดะ (HND T3)", desc: "เช็คอินเคาน์เตอร์ Air China โหลดสัมภาระ และเดินช้อปปิ้งของฝาก Duty Free ในสนามบิน" },
+          { time: "14:20 น.", title: "เดินทางกลับ HND ➔ PEK ➔ BKK", desc: "บินเที่ยวบิน CA182 แวะเปลี่ยนเครื่องที่ปักกิ่ง (17:40–20:00 น.) ต่อเที่ยวบิน CA979 ถึงสุวรรณภูมิเวลา 00:10 น. (เช้าวันที่ 2 ม.ค. 2027)" }
+        ],
+        meals: [
+          { meal: "เช้า", place: "ร้านสะดวกซื้อ / คาเฟ่แถว Kinshicho", menu: "กาแฟ ขนมปัง แซนด์วิชยามเช้า" },
+          { meal: "กลางวัน", place: "Edo Koji (สนามบินฮาเนดะ Terminal 3 ชั้น 4)", menu: "อาหารญี่ปุ่นเซ็ตสุดท้ายก่อนขึ้นเครื่องกลับ" }
+        ],
+        shopping: ["ร้าน Duty Free สนามบินฮาเนดะ Terminal 3 (Tokyo Banana, Royce, Shiroi Koibito)"]
+      }
+    ];
+
+    const attractionsData = [
+      { day: "Day 2", name: "วัดเซ็นโซจิ (Senso-ji)", desc: "โคมแดงคามินาริมง เสี่ยงเซียมซี ถนนนากามิเสะ", priceText: "เข้าฟรี", totalJpy: 0 },
+      { day: "Day 2", name: "Tokyo Skytree (Tembo Deck 350m)", desc: "ชมวิวโตเกียวยามเย็น 360 องศา", priceText: "ผู้ใหญ่ 2,300¥ x 2 | เด็ก 1,000¥", totalJpy: 5600 },
+      { day: "Day 3", name: "GALA Yuzawa Snow Resort", desc: "ตั๋วกระเช้า Gondola + เล่นหิมะ + เช่า Sled & บูท 3 ชุด", priceText: "กระเช้า 8,750¥ + เช่าอุปกรณ์ 6,000¥", totalJpy: 14750 },
+      { day: "Day 4", name: "Shibuya Sky", desc: "จุดชมวิวบนดาดฟ้าตึก Shibuya Scramble Square", priceText: "ผู้ใหญ่ 2,500¥ x 2 | เด็ก 1,200¥", totalJpy: 6200 },
+      { day: "Day 4", name: "ศาลเจ้าเมจิ (Meiji Jingu)", desc: "เดินลอดเสาโทริอิไม้ยักษ์ ผ่านป่าใจกลางเมือง", priceText: "เข้าฟรี", totalJpy: 0 },
+      { day: "Day 5", name: "Tokyo DisneySea (1-Day + DPA)", desc: "Fantasy Springs + เครื่องเล่นสายลุย + โชว์กลางคืน", priceText: "บัตรเข้า 25,400¥ + เผื่อ DPA 12,000¥", totalJpy: 37400, isDpaIncluded: true },
+      { day: "Day 6", name: "Odaiba & Unicorn Gundam", desc: "ถ่ายรูปหุ่นยนต์กันดั้มยักษ์แปลงร่าง สะพานสายรุ้ง", priceText: "เข้าฟรี", totalJpy: 0 },
+      { day: "Day 6", name: "LEGOLAND Discovery Center", desc: "โซนตัวต่อเลโก้ เครื่องเล่น 4D และเมืองจำลองโตเกียว", priceText: "2,800¥ x 3 คน (จองออนไลน์)", totalJpy: 8400 },
+      { day: "Day 7", name: "สวน Kinshi Park / วัดท้องถิ่น", desc: "ร่วมประเพณี Hatsumode ขอพรวันขึ้นปีใหม่", priceText: "เข้าฟรี", totalJpy: 0 }
+    ];
+
+    const shoppingPlaces = [
+      {
+        area: "1. ย่าน Kinshicho (รอบโรงแรม — เดินช้อปได้ทุกเย็น)",
+        items: "Kinshicho PARCO & Termina (Uniqlo, GU, Loft, Muji, ซูเปอร์มาร์เก็ต Seiyu/Life) และตึก Arcakit (Daiso ขนาดใหญ่, Akachan Honpo ของใช้เด็ก)"
+      },
+      {
+        area: "2. ห้าง Tokyo Solamachi (Day 2 — ใต้ตึก Skytree)",
+        items: "Pokémon Center Skytree Town, Donguri Republic (Studio Ghibli), Sanrio และร้านขนมของฝากขึ้นชื่อของญี่ปุ่น"
+      },
+      {
+        area: "3. ย่าน Shibuya & Harajuku (Day 4)",
+        items: "Shibuya PARCO ชั้น 6 (Nintendo TOKYO, Pokémon Center, Capcom), MEGA Don Quijote Shibuya (7 ชั้น Tax-Free) และ Kiddy Land Harajuku (4 ชั้น)"
+      },
+      {
+        area: "4. ย่าน Ueno & Odaiba (Day 6)",
+        items: "ตึกม่วง Takeya (Ueno) แหล่งรวมขนม วิตามิน เครื่องสำอาง Tax-Free และ The Gundam Base Tokyo ที่ DiverCity Odaiba"
+      }
+    ];
+
+    let selectedDay = 2;
+    let includeDpa = true;
+
+    function formatNumber(num) {
+      return Math.round(num).toLocaleString('th-TH');
+    }
+
+    function updateAllCalculations() {
+      const dpaDeduction = includeDpa ? 0 : 12000;
+      const totalTransportJpy = tripDays.reduce((sum, d) => sum + d.transportCostJpy, 0);
+      const totalTicketJpy = tripDays.reduce((sum, d) => sum + d.ticketCostJpy, 0) - dpaDeduction;
+      const totalFoodJpy = tripDays.reduce((sum, d) => sum + d.foodCostJpy, 0);
+      const grandTotalJpy = totalTransportJpy + totalTicketJpy + totalFoodJpy;
+
+      // Update Screen KPI Cards
+      document.getElementById('kpi-total-jpy').textContent = `${formatNumber(grandTotalJpy)} เยน (100¥ ≈ 23฿)`;
+      document.getElementById('kpi-total-thb').textContent = `~${formatNumber(grandTotalJpy * RATE)} ฿`;
+
+      const ticketPercent = ((totalTicketJpy / grandTotalJpy) * 100).toFixed(1);
+      document.getElementById('kpi-ticket-jpy').textContent = `${formatNumber(totalTicketJpy)} เยน (${ticketPercent}%)`;
+      document.getElementById('kpi-ticket-thb').textContent = `~${formatNumber(totalTicketJpy * RATE)} ฿`;
+
+      // Update Screen Budget Table Footer
+      document.getElementById('table-grand-jpy').textContent = `${formatNumber(grandTotalJpy)} เยน`;
+      document.getElementById('table-grand-thb').textContent = `~${formatNumber(grandTotalJpy * RATE)} บาท`;
+
+      renderBudgetTable();
+      renderAttractionsTable();
+      renderDayDetail(selectedDay);
+      renderPrintA4Layout(totalTransportJpy, totalTicketJpy, totalFoodJpy, grandTotalJpy);
+    }
+
+    function renderDayPills() {
+      const container = document.getElementById('day-pills-container');
+      container.innerHTML = tripDays.map(d => `
+        <button onclick="selectDay(${d.dayNum})"
+          class="day-pill flex-shrink-0 px-4 py-2.5 rounded-2xl text-left border transition ${d.dayNum === selectedDay ? 'active border-blue-600' : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'}">
+          <div class="text-[11px] font-semibold opacity-80">Day ${d.dayNum} • ${d.shortDate}</div>
+          <div class="text-xs font-bold mt-0.5 truncate max-w-[150px]">${d.title.split('➔').pop().trim()}</div>
+        </button>
+      `).join('');
+    }
+
+    function selectDay(dayNum) {
+      selectedDay = dayNum;
+      renderDayPills();
+      renderDayDetail(dayNum);
+    }
+
+    function renderDayDetail(dayNum) {
+      const day = tripDays.find(d => d.dayNum === dayNum);
+      if (!day) return;
+
+      const effectiveTicketJpy = (day.dayNum === 5 && !includeDpa) ? day.ticketCostJpy - 12000 : day.ticketCostJpy;
+      const dayTotalJpy = day.transportCostJpy + effectiveTicketJpy + day.foodCostJpy;
+
+      const timelineCard = document.getElementById('day-timeline-card');
+      timelineCard.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-gray-100">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${day.badgeColor}">${day.badge}</span>
+              <span class="text-xs font-medium text-gray-500">${day.date}</span>
+            </div>
+            <h2 class="text-xl font-bold text-gray-900 mt-1.5">Day ${day.dayNum}: ${day.title}</h2>
+          </div>
+          <div class="bg-blue-50 px-3.5 py-2 rounded-xl text-right">
+            <span class="text-[11px] text-blue-600 font-medium block">งบประมาณวันนี้ (3 คน)</span>
+            <span class="text-base font-bold text-blue-900">${formatNumber(dayTotalJpy)}¥ (~${formatNumber(dayTotalJpy * RATE)}฿)</span>
+          </div>
+        </div>
+
+        <div class="mt-3 mb-5 bg-gray-50 px-3.5 py-2.5 rounded-xl text-xs text-gray-700 flex items-center gap-2">
+          <span>🎫</span>
+          <span><strong>ตั๋วเดินทางหลัก:</strong> ${day.passInfo}</span>
+        </div>
+
+        <div class="space-y-5 mt-4">
+          ${day.steps.map((step, idx) => `
+            <div class="timeline-item relative pl-8 timeline-line">
+              <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center absolute left-0 top-0.5 shadow-sm">
+                ${idx + 1}
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">${step.time}</span>
+                <h3 class="text-sm font-bold text-gray-900">${step.title}</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-gray-600 mt-1 leading-relaxed">${step.desc}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      const sideCard = document.getElementById('day-side-card');
+      sideCard.innerHTML = `
+        <div class="apple-card p-5">
+          <h3 class="text-sm font-bold text-gray-900 mb-3 flex items-center gap-1.5">
+            <span>💵</span> สรุปค่าใช้จ่าย Day ${day.dayNum}
+          </h3>
+          <div class="space-y-2.5 text-xs">
+            <div class="flex justify-between items-start gap-2 pb-2 border-b border-gray-100">
+              <span class="text-gray-500">ค่าเดินทาง:</span>
+              <span class="font-semibold text-gray-800 text-right">${formatNumber(day.transportCostJpy)}¥</span>
+            </div>
+            <div class="flex justify-between items-start gap-2 pb-2 border-b border-gray-100">
+              <span class="text-gray-500">ค่าเข้าสถานที่:</span>
+              <span class="font-semibold text-gray-800 text-right">${formatNumber(effectiveTicketJpy)}¥</span>
+            </div>
+            <div class="flex justify-between items-start gap-2">
+              <span class="text-gray-500">ค่าอาหาร (ประมาณ):</span>
+              <span class="font-semibold text-gray-800 text-right">${formatNumber(day.foodCostJpy)}¥</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="apple-card p-5">
+          <h3 class="text-sm font-bold text-gray-900 mb-3 flex items-center gap-1.5">
+            <span>🍽️</span> แพลนร้านอาหารประจำวัน
+          </h3>
+          <div class="space-y-3">
+            ${day.meals.map(m => `
+              <div class="bg-amber-50/60 p-3 rounded-xl border border-amber-100/80">
+                <div class="text-[11px] font-bold text-amber-800">${m.meal} • ${m.place}</div>
+                <div class="text-xs text-gray-700 mt-0.5">${m.menu}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="apple-card p-5">
+          <h3 class="text-sm font-bold text-gray-900 mb-2.5 flex items-center gap-1.5">
+            <span>🛍️</span> พิกัดช้อปปิ้งแนะนำ
+          </h3>
+          <ul class="space-y-2 text-xs text-gray-600 list-disc pl-4">
+            ${day.shopping.map(s => `<li>${s}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderAttractionsTable() {
+      const tbody = document.getElementById('attractions-table-body');
+      tbody.innerHTML = attractionsData.map(item => {
+        const jpy = (item.isDpaIncluded && !includeDpa) ? 25400 : item.totalJpy;
+        const priceDisplay = (item.isDpaIncluded && !includeDpa) ? "บัตรเข้า 1-Day Passport 3 คน (25,400¥)" : item.priceText;
+        return `
+          <tr class="hover:bg-gray-50/80">
+            <td class="py-3 px-3 font-semibold text-gray-700 whitespace-nowrap">${item.day}</td>
+            <td class="py-3 px-3 font-bold text-gray-900">${item.name}</td>
+            <td class="py-3 px-3 text-gray-600 text-xs">${item.desc}</td>
+            <td class="py-3 px-3 text-gray-700 text-xs">${priceDisplay}</td>
+            <td class="py-3 px-3 text-right font-bold ${jpy === 0 ? 'text-emerald-600' : 'text-gray-900'} whitespace-nowrap">
+              ${jpy === 0 ? '0 บาท' : `~${formatNumber(jpy * RATE)} บาท`}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderBudgetTable() {
+      const tbody = document.getElementById('budget-table-body');
+      tbody.innerHTML = tripDays.map(d => {
+        const ticketJpy = (d.dayNum === 5 && !includeDpa) ? d.ticketCostJpy - 12000 : d.ticketCostJpy;
+        const ticketText = (d.dayNum === 5 && !includeDpa) ? "บัตรเข้า DisneySea 3 คน (25,400¥)" : d.ticketSummary;
+        const rowTotalJpy = d.transportCostJpy + ticketJpy + d.foodCostJpy;
+        return `
+          <tr class="hover:bg-gray-50/80">
+            <td class="py-3 px-3 font-bold text-gray-900 whitespace-nowrap">Day ${d.dayNum}<br><span class="text-[11px] font-normal text-gray-500">${d.shortDate}</span></td>
+            <td class="py-3 px-3 text-xs text-gray-700">${d.transportSummary}</td>
+            <td class="py-3 px-3 text-xs text-gray-700">${ticketText}</td>
+            <td class="py-3 px-3 text-xs text-gray-700">${d.foodSummary}</td>
+            <td class="py-3 px-3 text-right font-semibold text-gray-900 whitespace-nowrap">${formatNumber(rowTotalJpy)}¥</td>
+            <td class="py-3 px-3 text-right font-bold text-blue-600 whitespace-nowrap">~${formatNumber(rowTotalJpy * RATE)} ฿</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderFoodAndShoppingGuides() {
+      const foodContainer = document.getElementById('food-guide-container');
+      foodContainer.innerHTML = tripDays.filter(d => d.dayNum >= 2).map(d => `
+        <div class="border border-gray-100 rounded-2xl p-4 bg-gray-50/50">
+          <div class="font-bold text-sm text-gray-900 mb-2">Day ${d.dayNum} (${d.shortDate}) — ${d.title.split('➔').pop().trim()}</div>
+          <div class="space-y-1.5 text-xs">
+            ${d.meals.map(m => `
+              <div class="flex gap-2">
+                <span class="font-semibold text-amber-700 min-w-[65px]">${m.meal}:</span>
+                <span class="text-gray-700"><strong>${m.place}</strong> — ${m.menu}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const shopContainer = document.getElementById('shopping-guide-container');
+      shopContainer.innerHTML = shoppingPlaces.map(s => `
+        <div class="border border-gray-100 rounded-2xl p-4 bg-purple-50/30">
+          <div class="font-bold text-sm text-purple-950 mb-1">${s.area}</div>
+          <p class="text-xs text-gray-700 leading-relaxed">${s.items}</p>
+        </div>
+      `).join('');
+    }
+
+    /* ================= BUILD A4 PRINT DOCUMENT ================= */
+    function renderPrintA4Layout(totalTransportJpy, totalTicketJpy, totalFoodJpy, grandTotalJpy) {
+      const printContainer = document.getElementById('print-only-container');
+
+      const dayCardsHtml = tripDays.map(d => {
+        const ticketJpy = (d.dayNum === 5 && !includeDpa) ? d.ticketCostJpy - 12000 : d.ticketCostJpy;
+        const rowTotalJpy = d.transportCostJpy + ticketJpy + d.foodCostJpy;
+        return `
+          <div class="border border-gray-300 rounded-xl p-3 mb-2.5 print-avoid-break bg-white">
+            <div class="flex justify-between items-center border-b border-gray-200 pb-1.5 mb-2">
+              <div>
+                <span class="font-bold text-xs bg-gray-900 text-white px-2 py-0.5 rounded">Day ${d.dayNum}</span>
+                <span class="font-bold text-xs text-gray-900 ml-1.5">${d.date}: ${d.title}</span>
+              </div>
+              <div class="text-[11px] font-bold text-blue-700">
+                รวม ~${formatNumber(rowTotalJpy)}¥ (~${formatNumber(rowTotalJpy * RATE)}฿)
+              </div>
+            </div>
+            <div class="text-[10px] text-gray-600 mb-1.5 bg-gray-50 px-2 py-1 rounded">
+              <strong>ตั๋วเดินทาง:</strong> ${d.passInfo}
+            </div>
+            <div class="space-y-1 text-[10.5px] leading-snug">
+              ${d.steps.map(s => `
+                <div class="flex gap-2">
+                  <span class="font-bold text-blue-700 min-w-[54px] whitespace-nowrap">${s.time}</span>
+                  <div>
+                    <span class="font-bold text-gray-900">${s.title}:</span>
+                    <span class="text-gray-700">${s.desc}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="mt-2 pt-1.5 border-t border-dashed border-gray-200 grid grid-cols-2 gap-2 text-[9.5px] text-gray-600">
+              <div><strong>🍽️ อาหาร:</strong> ${d.meals.map(m => `${m.meal} (${m.place})`).join(' | ')}</div>
+              <div><strong>🛍️ ช้อปปิ้ง:</strong> ${d.shopping.join(', ')}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const budgetRowsHtml = tripDays.map(d => {
+        const ticketJpy = (d.dayNum === 5 && !includeDpa) ? d.ticketCostJpy - 12000 : d.ticketCostJpy;
+        const ticketText = (d.dayNum === 5 && !includeDpa) ? "บัตรเข้า DisneySea 3 คน (25,400¥)" : d.ticketSummary;
+        const rowTotalJpy = d.transportCostJpy + ticketJpy + d.foodCostJpy;
+        return `
+          <tr class="border-b border-gray-200">
+            <td class="py-1.5 px-2 font-bold">Day ${d.dayNum} (${d.shortDate})</td>
+            <td class="py-1.5 px-2">${d.transportSummary}</td>
+            <td class="py-1.5 px-2">${ticketText}</td>
+            <td class="py-1.5 px-2">${d.foodSummary}</td>
+            <td class="py-1.5 px-2 text-right font-semibold">${formatNumber(rowTotalJpy)}¥</td>
+            <td class="py-1.5 px-2 text-right font-bold">~${formatNumber(rowTotalJpy * RATE)}฿</td>
+          </tr>
+        `;
+      }).join('');
+
+      printContainer.innerHTML = `
+        <!-- PAGE 1: HEADER + DAY 1 TO DAY 4 -->
+        <div>
+          <div class="flex justify-between items-end border-b-2 border-gray-900 pb-2 mb-3">
+            <div>
+              <h1 class="text-lg font-bold text-gray-900">Tokyo & Snow Family Trip 2026–2027 (26 ธ.ค. 2026 – 1 ม.ค. 2027)</h1>
+              <p class="text-[11px] text-gray-600">ที่พัก: Keisei Richmond Hotel Tokyo Kinshicho (5 คืน) | สมาชิก: ผู้ใหญ่ 2 + เด็ก 1 (อายุ 7 ปี, สูง ~122–125 ซม.)</p>
+            </div>
+            <div class="text-right text-[10px] text-gray-500">
+              อัตราแลกเปลี่ยน: 100¥ ≈ 23฿<br>
+              ${includeDpa ? 'รวมบัตรด่วน Disney DPA' : 'ไม่รวมบัตรด่วน Disney DPA'}
+            </div>
+          </div>
+
+          <!-- Compact KPI Strip -->
+          <div class="grid grid-cols-4 gap-2 mb-3 text-center">
+            <div class="border border-gray-300 rounded-lg p-2 bg-gray-50">
+              <div class="text-[9.5px] text-gray-600">งบหน้างานทั้งหมด (3 คน)</div>
+              <div class="text-sm font-bold text-blue-700">~${formatNumber(grandTotalJpy * RATE)} ฿</div>
+              <div class="text-[9px] text-gray-500">(${formatNumber(grandTotalJpy)} เยน)</div>
+            </div>
+            <div class="border border-gray-300 rounded-lg p-2">
+              <div class="text-[9.5px] text-gray-600">1. ค่าเดินทางทั้งหมด</div>
+              <div class="text-sm font-bold text-gray-900">~${formatNumber(totalTransportJpy * RATE)} ฿</div>
+              <div class="text-[9px] text-gray-500">(${formatNumber(totalTransportJpy)} เยน)</div>
+            </div>
+            <div class="border border-gray-300 rounded-lg p-2">
+              <div class="text-[9.5px] text-gray-600">2. ค่าเข้าสถานที่ & กิจกรรม</div>
+              <div class="text-sm font-bold text-gray-900">~${formatNumber(totalTicketJpy * RATE)} ฿</div>
+              <div class="text-[9px] text-gray-500">(${formatNumber(totalTicketJpy)} เยน)</div>
+            </div>
+            <div class="border border-gray-300 rounded-lg p-2">
+              <div class="text-[9.5px] text-gray-600">3. ค่าอาหาร & เครื่องดื่ม</div>
+              <div class="text-sm font-bold text-gray-900">~${formatNumber(totalFoodJpy * RATE)} ฿</div>
+              <div class="text-[9px] text-gray-500">(${formatNumber(totalFoodJpy)} เยน)</div>
+            </div>
+          </div>
+
+          <h2 class="text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">แผนการเดินทางแบบ Step-by-Step (Day 1 – Day 7)</h2>
+          ${dayCardsHtml}
+        </div>
+
+        <!-- PAGE BREAK FOR SUMMARY BUDGET TABLE -->
+        <div class="print-page-break">
+          <div class="border-b-2 border-gray-900 pb-1.5 mb-3 flex justify-between items-center">
+            <h2 class="text-base font-bold text-gray-900">ตารางสรุปงบประมาณ & แหล่งช้อปปิ้งประจำทริป</h2>
+            <span class="text-[10px] text-gray-500">Tokyo & Snow Family Trip 2026–2027</span>
+          </div>
+
+          <table class="w-full text-left border-collapse text-[10px] border border-gray-300 mb-4">
+            <thead>
+              <tr class="bg-gray-100 border-b border-gray-300 text-gray-800">
+                <th class="py-1.5 px-2">วันที่</th>
+                <th class="py-1.5 px-2">ค่าเดินทาง</th>
+                <th class="py-1.5 px-2">ค่าเข้าสถานที่ & กิจกรรม</th>
+                <th class="py-1.5 px-2">ค่าอาหาร (3 คน)</th>
+                <th class="py-1.5 px-2 text-right">รวม (JPY)</th>
+                <th class="py-1.5 px-2 text-right">รวม (THB)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${budgetRowsHtml}
+            </tbody>
+            <tfoot>
+              <tr class="bg-gray-100 font-bold text-gray-900 border-t-2 border-gray-400">
+                <td colspan="4" class="py-2 px-2 text-right">รวมงบประมาณหน้างานทั้งหมดตลอด 7 วัน (ไม่รวมตั๋วเครื่องบิน/โรงแรม)</td>
+                <td class="py-2 px-2 text-right text-blue-700">${formatNumber(grandTotalJpy)}¥</td>
+                <td class="py-2 px-2 text-right text-blue-700">~${formatNumber(grandTotalJpy * RATE)}฿</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="grid grid-cols-2 gap-3 mb-3">
+            <div class="border border-gray-300 rounded-lg p-2.5 text-[10px]">
+              <div class="font-bold text-gray-900 mb-1">🛍️ แหล่ง Shopping ไฮไลท์ประจำทริป</div>
+              <ul class="space-y-1 list-disc pl-4 text-gray-700">
+                ${shoppingPlaces.map(s => `<li><strong>${s.area}:</strong> ${s.items}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="border border-gray-300 rounded-lg p-2.5 text-[10px] space-y-2">
+              <div>
+                <div class="font-bold text-gray-900 mb-0.5">💳 การชำระเงิน & เงินสดที่ควรเตรียม</div>
+                <p class="text-gray-700">• <strong>จ่ายผ่านบัตรเครดิต/Travel Card ล่วงหน้า:</strong> JR TOKYO Wide Pass (37,500¥) และบัตรเข้าสถานที่ (DisneySea, Shibuya Sky, Skytree, LEGOLAND)</p>
+                <p class="text-gray-700 mt-1">• <strong>แลกเงินสดเยนติดตัว:</strong> ประมาณ <strong>90,000 – 100,000 เยน</strong> สำหรับเติมบัตร Suica, ค่าอาหารร้านท้องถิ่น, ตลาด Ameyoko และเช่าอุปกรณ์ที่ GALA Yuzawa</p>
+              </div>
+              <div class="pt-1.5 border-t border-gray-200">
+                <div class="font-bold text-gray-900 mb-0.5">🎢 หมายเหตุสำหรับลูกสาว (สูง ~122–125 ซม.)</div>
+                <p class="text-gray-700">ใน <strong>Tokyo DisneySea</strong> น้องสามารถเล่นเครื่องเล่นท้าทายได้ทั้งหมด (Journey, Tower of Terror, Indiana Jones, Fantasy Springs) ยกเว้น <em>Raging Spirits</em> (กำหนด 137 ซม.) เพียงตัวเดียว</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchMainTab(tabName) {
+      ['itinerary', 'attractions', 'food', 'budget'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-${t}`);
+        btn.classList.remove('active');
+        btn.classList.add('text-gray-600');
+      });
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.classList.add('active');
+      activeBtn.classList.remove('text-gray-600');
+    }
+
+    document.getElementById('toggle-dpa').addEventListener('change', (e) => {
+      includeDpa = e.target.checked;
+      updateAllCalculations();
+    });
+
+    // Initial Render
+    renderDayPills();
+    renderFoodAndShoppingGuides();
+    updateAllCalculations();
+  </script>
+</body>
+</html>
